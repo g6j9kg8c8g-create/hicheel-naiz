@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Англи Хэлний Найз" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>Англи Хэлний Найз</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #bae6fd 0%, #f0f9ff 45%, #fef08a 100%);
+      min-height: 100vh;
+      color: #0f172a;
+    }
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .topbar {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      border: 2px solid #e0f2fe;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .avatar-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2.5px solid #f59e0b;
+      background: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .title-wrap { min-width: 0; }
+    .app-title {
+      font-weight: 900;
+      font-size: 17px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .student-sub {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .icon-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .streak { background: #ffedd5; color: #c2410c; }
+    .stars { background: #fef08a; color: #854d0e; }
+    .switch-user-btn {
+      border: none;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      margin-bottom: 14px;
+      border: 2px solid #e0f2fe;
+    }
+    .banner-strip {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 900;
+    }
+    .hero-desc {
+      margin: 0 0 14px;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .cat-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 15px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .cat-card:active { transform: scale(0.98); }
+    .cat-card:hover { border-color: #0284c7; }
+    .cat-emoji { font-size: 30px; margin-bottom: 6px; }
+    .cat-name { font-size: 16px; font-weight: 800; color: #0f172a; }
+    .cat-sub { font-size: 12px; color: #64748b; margin-top: 3px; font-weight: 600; }
+    .modes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .visual-stage {
+      text-align: center;
+      padding: 16px 12px;
+      border-radius: 20px;
+      border: 2px dashed #bae6fd;
+      margin-bottom: 14px;
+    }
+    .scene-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .word-art {
+      font-size: 56px;
+      line-height: 1.15;
+      margin: 4px 0 8px;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.12));
+    }
+    .word-en { font-size: 28px; font-weight: 900; color: #0f172a; }
+    .word-mn { font-size: 16px; color: #334155; margin-top: 4px; font-weight: 700; }
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary { background: #16a34a; color: #ffffff; }
+    .btn-blue { background: #0284c7; color: #ffffff; }
+    .btn-amber { background: #f59e0b; color: #ffffff; }
+    .btn-soft { background: #f1f5f9; color: #0f172a; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; border-radius: 9px; }
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .letters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 12px 0;
+    }
+    .letter-chip {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 17px;
+      border: 2px solid #7dd3fc;
+      cursor: pointer;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .quiz-opt {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .yesno-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-weight: 800;
+      text-align: center;
+      min-height: 22px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 18px; font-weight: 800; margin: 0; }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #ffffff;
+    }
+    .word-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .user-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="top-row">
+        <div class="brand">
+          <button class="avatar-btn" id="avatarBtn" onclick="openAdminModal()" title="Удирдлагын хэсэг">🦁</button>
+          <div class="title-wrap">
+            <div class="app-title">Англи Хэлний Найз</div>
+            <div class="student-sub" id="studentStatus">Сурагч: Зочин</div>
+          </div>
+        </div>
+        <div class="icon-btns">
+          <button class="icon-btn" onclick="playTapSound(); goHome();" title="Нүүр">🏠</button>
+          <button class="icon-btn" onclick="speakCurrent()" title="Сонсох">🔊</button>
+          <button class="icon-btn" onclick="playTapSound(); openAdminModal();" title="Удирдлага">⚙️</button>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="badges">
+          <span class="badge streak" id="streakBadge">🔥 0</span>
+          <span class="badge stars" id="starsBadge">⭐ 0 од</span>
+        </div>
+        <button class="switch-user-btn" onclick="playTapSound(); openLoginModal();">👤 Нэр солих / Нэвтрэх</button>
+      </div>
+    </div>
+
+    <div id="mainView"></div>
+  </div>
+
+  <!-- Хүүхэд нэрээрээ нэвтрэх цонх -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">👤 Сурагчийн нэрээр нэвтрэх</h3>
+        <button class="icon-btn" onclick="closeModal('loginModal')">✕</button>
+      </div>
+      <p class="hero-desc">Өөрийн нэрийг бичиж орсноор таны цуглуулсан од болон цуврал тусад нь хадгалагдана.</p>
+      <div class="field">
+        <label>Сурагчийн нэр</label>
+        <input type="text" id="studentNameInput" placeholder="Жишээ нь: Тэмүүлэн" />
+      </div>
+      <button class="btn btn-blue" onclick="loginStudent()">Нэвтрэх</button>
+      <div id="savedStudentsWrap" style="margin-top: 14px;"></div>
+    </div>
+  </div>
+
+  <!-- Удирдлагын PIN цонх -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">🔒 Удирдлагын нууц код</h3>
+        <button class="icon-btn" onclick="closeModal('pinModal')">✕</button>
+      </div>
+      <div class="field">
+        <label>Нууц код оруулна уу</label>
+        <input type="password" id="pinInput" placeholder="Нууц код" />
+      </div>
+      <button class="btn btn-primary" onclick="verifyPin()">Нэвтрэх</button>
+      <div class="feedback" id="pinFeedback"></div>
+    </div>
+  </div>
+
+  <!-- Удирдлагын хэсэг -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">⚙️ Удирдлагын хэсэг</h3>
+        <button class="icon-btn" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div class="card" style="padding: 14px;">
+        <div class="field">
+          <label>🔑 Удирдлагын нууц код солих</label>
+          <input type="text" id="newAdminCodeInput" placeholder="Шинэ код (жишээ: 2026)" />
+        </div>
+        <button class="btn btn-blue btn-sm" onclick="changeAdminCode()">Код хадгалах</button>
+        <div class="feedback" id="codeSaveMsg"></div>
+      </div>
+
+      <div class="card" style="padding: 14px;">
+        <div class="field">
+          <label>🖼️ Апп-ын дүрс зураг (Итачи эсвэл өөр зураг)</label>
+          <input type="file" id="avatarFileInput" accept="image/*" />
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary btn-sm" onclick="saveAvatarImage()">Зураг хадгалах</button>
+          <button class="btn btn-soft btn-sm" onclick="resetAvatarImage()">Энгийн дүрс болгох</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 14px;">
+        <h4 style="margin: 0 0 10px;" id="wordFormHeading">➕ Шинэ үг нэмэх</h4>
+        <input type="hidden" id="editingWordId" />
+        <div class="field">
+          <label>Сэдэв</label>
+          <select id="wordCategorySelect"></select>
+        </div>
+        <div class="field">
+          <label>Англи үг</label>
+          <input type="text" id="wordEnInput" placeholder="Жишээ: ball" />
+        </div>
+        <div class="field">
+          <label>Монгол утга</label>
+          <input type="text" id="wordMnInput" placeholder="Жишээ: Бөмбөг" />
+        </div>
+        <div class="field">
+          <label>Зураглал / Emoji</label>
+          <input type="text" id="wordEmojiInput" placeholder="Жишээ: ⚽" />
+        </div>
+        <div class="field">
+          <label>Түүхэнд байгаа эсэх (Yes / No тоглоомд)</label>
+          <select id="wordInStorySelect">
+            <option value="true">Тийм (Yes — түүхэнд байна)</option>
+            <option value="false">Үгүй (No — түүхэнд байхгүй)</option>
+          </select>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary" onclick="saveWordForm()">Үг хадгалах</button>
+          <button class="btn btn-soft btn-sm" onclick="clearWordForm()">Цэвэрлэх</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 14px;">
+        <h4 style="margin: 0 0 10px;">📚 Бүх үгс (Засах / Устгах)</h4>
+        <div class="field">
+          <label>Сэдвээр шүүх</label>
+          <select id="filterCategorySelect" onchange="renderAdminWordList()"></select>
+        </div>
+        <div id="adminWordList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CATEGORIES = [
+      { id: "unit1_toys", name: "Rise & Shine 1 • Unit 1: Toys", sub: "Тоглоом ба амьтад • Lesson 1–3", emoji: "🧸", bg: "#fffbeb" },
+      { id: "unit1_adj", name: "Rise & Shine 1 • Adjectives & More", sub: "Тэмдэг нэр ба нэмэлт үгс", emoji: "✈️", bg: "#f0f9ff" },
+      { id: "animals", name: "Амьтад (Animals)", sub: "Үндсэн амьтад", emoji: "🐾", bg: "#fef2f2" },
+      { id: "food", name: "Жимс ба Хоол", sub: "Өдөр тутмын хоол хүнс", emoji: "🍎", bg: "#f0fdf4" }
+    ];
+
+    const DEFAULT_WORDS = [
+      { id: "u1_1", category: "unit1_toys", en: "ball", mn: "Бөмбөг", emoji: "⚽", inStory: true },
+      { id: "u1_2", category: "unit1_toys", en: "car", mn: "Машин", emoji: "🚗", inStory: true },
+      { id: "u1_3", category: "unit1_toys", en: "doll", mn: "Хүүхэлдэй", emoji: "🪆", inStory: false },
+      { id: "u1_4", category: "unit1_toys", en: "elephant", mn: "Заан", emoji: "🐘", inStory: true },
+      { id: "u1_5", category: "unit1_toys", en: "robot", mn: "Робот", emoji: "🤖", inStory: true },
+      { id: "u1_6", category: "unit1_toys", en: "tablet", mn: "Таблет / Самбар", emoji: "📱", inStory: false },
+      { id: "u1_7", category: "unit1_toys", en: "teddy bear", mn: "Бамбарууш", emoji: "🧸", inStory: true },
+      { id: "u1_8", category: "unit1_toys", en: "train", mn: "Галт тэрэг", emoji: "🚂", inStory: true },
+      { id: "u1_9", category: "unit1_toys", en: "bird", mn: "Шувуу", emoji: "🐦", inStory: false },
+      { id: "u1_10", category: "unit1_toys", en: "cat", mn: "Муур", emoji: "🐱", inStory: false },
+      { id: "u1_11", category: "unit1_toys", en: "dog", mn: "Нохой", emoji: "🐶", inStory: true },
+      { id: "u1_12", category: "unit1_toys", en: "fish", mn: "Загас", emoji: "🐟", inStory: false },
+
+      { id: "u1_13", category: "unit1_adj", en: "big", mn: "Том", emoji: "🐘", inStory: true },
+      { id: "u1_14", category: "unit1_adj", en: "small", mn: "Жижиг", emoji: "🐭", inStory: true },
+      { id: "u1_15", category: "unit1_adj", en: "new", mn: "Шинэ", emoji: "✨", inStory: true },
+      { id: "u1_16", category: "unit1_adj", en: "old", mn: "Хуучин / Настай", emoji: "🕰️", inStory: false },
+      { id: "u1_17", category: "unit1_adj", en: "bike", mn: "Дугуй", emoji: "🚲", inStory: false },
+      { id: "u1_18", category: "unit1_adj", en: "kite", mn: "Цаасан шувуу", emoji: "🪁", inStory: false },
+      { id: "u1_19", category: "unit1_adj", en: "music box", mn: "Хөгжимт хайрцаг", emoji: "🎶", inStory: false },
+      { id: "u1_20", category: "unit1_adj", en: "plane", mn: "Онгоц", emoji: "✈️", inStory: true },
+      { id: "u1_21", category: "unit1_adj", en: "cousin", mn: "Үеэл", emoji: "👦", inStory: true },
+      { id: "u1_22", category: "unit1_adj", en: "friend", mn: "Найз", emoji: "🤝", inStory: true },
+      { id: "u1_23", category: "unit1_adj", en: "neighbor", mn: "Хөрш", emoji: "🏡", inStory: true },
+      { id: "u1_24", category: "unit1_adj", en: "pet", mn: "Гэрийн тэжээвэр амьтан", emoji: "🐾", inStory: true },
+
+      { id: "a_1", category: "animals", en: "lion", mn: "Арслан", emoji: "🦁", inStory: true },
+      { id: "a_2", category: "animals", en: "tiger", mn: "Бар", emoji: "🐯", inStory: false },
+      { id: "a_3", category: "animals", en: "horse", mn: "Адуу / Морь", emoji: "🐴", inStory: false },
+      { id: "a_4", category: "animals", en: "bear", mn: "Баавгай", emoji: "🐻", inStory: true },
+
+      { id: "f_1", category: "food", en: "apple", mn: "Алим", emoji: "🍎", inStory: true },
+      { id: "f_2", category: "food", en: "banana", mn: "Гадил", emoji: "🍌", inStory: false },
+      { id: "f_3", category: "food", en: "milk", mn: "Сүү", emoji: "🥛", inStory: true },
+      { id: "f_4", category: "food", en: "bread", mn: "Талх", emoji: "🍞", inStory: false }
+    ];
+
+    const STORAGE_KEYS = {
+      WORDS: "angli_naiz_words_v3",
+      ADMIN_PIN: "angli_naiz_admin_pin_v3",
+      AVATAR: "angli_naiz_avatar_v3",
+      STUDENTS: "angli_naiz_students_v3",
+      CURRENT_STUDENT: "angli_naiz_current_student_v3"
+    };
+
+    // Дууны эффект (Web Audio API)
+    let audioCtx = null;
+    function getAudioCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", delay = 0, gainVal = 0.14) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const start = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playTapSound() {
+      playTone(620, 0.06, "triangle", 0, 0.08);
+    }
+
+    function playWinSound() {
+      playTone(587.33, 0.12, "triangle", 0, 0.15);
+      playTone(783.99, 0.12, "triangle", 0.11, 0.15);
+      playTone(1046.5, 0.24, "sine", 0.22, 0.18);
+    }
+
+    function playWrongSound() {
+      playTone(260, 0.14, "sawtooth", 0, 0.09);
+      playTone(210, 0.18, "sawtooth", 0.12, 0.09);
+    }
+
+    function loadWords() {
+      const raw = localStorage.getItem(STORAGE_KEYS.WORDS);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEYS.WORDS, JSON.stringify(DEFAULT_WORDS));
+        return [...DEFAULT_WORDS];
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveWords(list) {
+      localStorage.setItem(STORAGE_KEYS.WORDS, JSON.stringify(list));
+    }
+
+    function getAdminPin() {
+      return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || "1234";
+    }
+
+    function loadStudents() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENTS) || "{}");
+    }
+
+    function saveStudents(obj) {
+      localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(obj));
+    }
+
+    function getCurrentStudentName() {
+      return localStorage.getItem(STORAGE_KEYS.CURRENT_STUDENT) || "";
+    }
+
+    function ensureStudent(name) {
+      const clean = (name || "").trim();
+      if (!clean) return null;
+      const students = loadStudents();
+      if (!students[clean]) {
+        students[clean] = { stars: 0, streak: 0, lastDate: "" };
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      if (students[clean].lastDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        students[clean].streak = students[clean].lastDate === yesterday ? students[clean].streak + 1 : 1;
+        students[clean].lastDate = today;
+      }
+      saveStudents(students);
+      localStorage.setItem(STORAGE_KEYS.CURRENT_STUDENT, clean);
+      return clean;
+    }
+
+    let state = {
+      words: loadWords(),
+      currentCategory: null,
+      mode: "learn", // learn | spell | quiz | story
+      wordIndex: 0,
+      spelled: [],
+      quizOptions: [],
+      answered: false,
+      adminUnlocked: false
+    };
+
+    function renderTopbar() {
+      const studentName = getCurrentStudentName();
+      const students = loadStudents();
+      const stats = studentName && students[studentName] ? students[studentName] : { stars: 0, streak: 0 };
+
+      document.getElementById("studentStatus").textContent = studentName
+        ? `Сурагч: ${studentName}`
+        : "Сурагч: Нэрээр нэвтрээгүй (Нэрээ оруулна уу)";
+      document.getElementById("streakBadge").textContent = `🔥 ${stats.streak}`;
+      document.getElementById("starsBadge").textContent = `⭐ ${stats.stars} од`;
+
+      const avatarBtn = document.getElementById("avatarBtn");
+      const savedAvatar = localStorage.getItem(STORAGE_KEYS.AVATAR);
+      if (savedAvatar) {
+        avatarBtn.innerHTML = `<img src="${savedAvatar}" alt="Avatar" />`;
+      } else {
+        avatarBtn.innerHTML = "🦁";
+      }
+    }
+
+    function addStar() {
+      let name = getCurrentStudentName();
+      if (!name) {
+        name = ensureStudent("Зочин") || "Зочин";
+      }
+      const students = loadStudents();
+      if (!students[name]) students[name] = { stars: 0, streak: 1, lastDate: new Date().toISOString().slice(0, 10) };
+      students[name].stars += 1;
+      saveStudents(students);
+      renderTopbar();
+    }
+
+    function openLoginModal() {
+      document.getElementById("studentNameInput").value = getCurrentStudentName();
+      const students = loadStudents();
+      const names = Object.keys(students);
+      const wrap = document.getElementById("savedStudentsWrap");
+      if (names.length) {
+        wrap.innerHTML = `<div class="field"><label>Өмнө орсон сурагчид</label><div class="chip-list">${
+          names.map(n => `<button class="user-pill" onclick="quickLogin('${n.replace(/'/g, "\\'")}')">${n} (⭐ ${students[n].stars})</button>`).join("")
+        }</div></div>`;
+      } else {
+        wrap.innerHTML = "";
+      }
+      document.getElementById("loginModal").classList.add("open");
+    }
+
+    function quickLogin(name) {
+      playTapSound();
+      ensureStudent(name);
+      closeModal("loginModal");
+      renderTopbar();
+      renderMain();
+    }
+
+    function loginStudent() {
+      const val = document.getElementById("studentNameInput").value.trim();
+      if (!val) return;
+      playWinSound();
+      ensureStudent(val);
+      closeModal("loginModal");
+      renderTopbar();
+      renderMain();
+    }
+
+    function closeModal(id) {
+      playTapSound();
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function goHome() {
+      state.currentCategory = null;
+      renderMain();
+    }
+
+    function getCategoryWords() {
+      return state.words.filter(w => w.category === state.currentCategory);
+    }
+
+    function getCurrentWord() {
+      const list = getCategoryWords();
+      if (!list.length) return null;
+      if (state.wordIndex >= list.length) state.wordIndex = 0;
+      return list[state.wordIndex];
+    }
+
+    function speakText(text) {
+      if (!text || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.88;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrent() {
+      playTapSound();
+      const w = getCurrentWord();
+      if (w) speakText(w.en);
+    }
+
+    function selectCategory(catId) {
+      playTapSound();
+      state.currentCategory = catId;
+      state.mode = "learn";
+      state.wordIndex = 0;
+      prepareMode();
+      renderMain();
+      const w = getCurrentWord();
+      if (w) speakText(w.en);
+    }
+
+    function setMode(mode) {
+      playTapSound();
+      state.mode = mode;
+      prepareMode();
+      renderMain();
+    }
+
+    function prepareMode() {
+      const w = getCurrentWord();
+      state.spelled = [];
+      state.answered = false;
+      if (!w) return;
+
+      if (state.mode === "quiz") {
+        const pool = state.words.filter(x => x.id !== w.id);
+        const shuffledPool = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+        state.quizOptions = [w, ...shuffledPool].sort(() => Math.random() - 0.5);
+      }
+    }
+
+    function nextWord() {
+      playTapSound();
+      const list = getCategoryWords();
+      if (!list.length) return;
+      state.wordIndex = (state.wordIndex + 1) % list.length;
+      prepareMode();
+      renderMain();
+      const w = getCurrentWord();
+      if (w && state.mode === "learn") speakText(w.en);
+    }
+
+    function prevWord() {
+      playTapSound();
+      const list = getCategoryWords();
+      if (!list.length) return;
+      state.wordIndex = (state.wordIndex - 1 + list.length) % list.length;
+      prepareMode();
+      renderMain();
+      const w = getCurrentWord();
+      if (w && state.mode === "learn") speakText(w.en);
+    }
+
+    function pickLetter(ch) {
+      const w = getCurrentWord();
+      if (!w) return;
+      state.spelled.push(ch);
+      const target = w.en.replace(/\s+/g, "").toLowerCase();
+      const current = state.spelled.join("").toLowerCase();
+      if (current === target) {
+        addStar();
+        playWinSound();
+        speakText(w.en);
+        renderMain();
+        const fb = document.getElementById("spellFeedback");
+        if (fb) fb.textContent = "🎉 Зөв эвлүүллээ! +1 од";
+      } else if (!target.startsWith(current)) {
+        playWrongSound();
+        state.spelled = [];
+        renderMain();
+        const fb = document.getElementById("spellFeedback");
+        if (fb) fb.textContent = "Дахин оролдоод үзээрэй!";
+      } else {
+        playTapSound();
+        renderMain();
+      }
+    }
+
+    function resetSpelled() {
+      playTapSound();
+      state.spelled = [];
+      renderMain();
+    }
+
+    function answerQuiz(chosenId) {
+      if (state.answered) return;
+      const w = getCurrentWord();
+      state.answered = true;
+      const fb = document.getElementById("quizFeedback");
+      if (chosenId === w.id) {
+        addStar();
+        playWinSound();
+        speakText(w.en);
+        fb.textContent = `✅ Зөв байна! (${w.en}) +1 од`;
+      } else {
+        playWrongSound();
+        fb.textContent = `❌ Зөв хариулт: ${w.en} — ${w.mn}`;
+      }
+    }
+
+    function answerStory(saidYes) {
+      if (state.answered) return;
+      const w = getCurrentWord();
+      state.answered = true;
+      const fb = document.getElementById("storyFeedback");
+      const actualYes = !!w.inStory;
+      if (saidYes === actualYes) {
+        addStar();
+        playWinSound();
+        speakText(saidYes ? `Yes, ${w.en}` : `No, not ${w.en}`);
+        fb.textContent = `🌟 Зөв! ${saidYes ? "Yes" : "No"} — +1 од`;
+      } else {
+        playWrongSound();
+        fb.textContent = `Түүхэнд ${actualYes ? "БАЙНА (Yes)" : "БАЙХГҮЙ (No)"} — ${w.en}`;
+      }
+    }
+
+    function renderMain() {
+      const main = document.getElementById("mainView");
+      const studentName = getCurrentStudentName();
+
+      if (!state.currentCategory) {
+        const catsHtml = DEFAULT_CATEGORIES.map(cat => {
+          const count = state.words.filter(w => w.category === cat.id).length;
+          return `
+            <button class="cat-card" style="background:${cat.bg}" onclick="selectCategory('${cat.id}')">
+              <div class="cat-emoji">${cat.emoji}</div>
+              <div class="cat-name">${cat.name}</div>
+              <div class="cat-sub">${cat.sub} • ${count} үг</div>
+            </button>
+          `;
+        }).join("");
+
+        main.innerHTML = `
+          <div class="card">
+            <div class="banner-strip">
+              <span>📘 RISE AND SHINE 1 • UNIT 1</span>
+              <span>🔊 Дуу + Зурагтай</span>
+            </div>
+            <h1 class="hero-title">Сайн уу${studentName ? ", " + studentName : ""}! Өнөөдөр ямар үг сурах вэ?</h1>
+            <p class="hero-desc">Сэдвээ сонгоод үг сонсох, үсэг эвлүүлэх, таавар болон Story Yes/No тоглоорой.</p>
+            <div class="grid">${catsHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const cat = DEFAULT_CATEGORIES.find(c => c.id === state.currentCategory);
+      const list = getCategoryWords();
+      const w = getCurrentWord();
+
+      if (!w) {
+        main.innerHTML = `<div class="card"><p>Энэ сэдэвт үг алга байна.</p><button class="btn btn-soft" onclick="goHome()">Буцах</button></div>`;
+        return;
+      }
+
+      const cleanLetters = w.en.replace(/\s+/g, "").split("");
+      const scrambled = [...cleanLetters].sort(() => Math.random() - 0.5);
+      const stageBg = cat ? cat.bg : "#f8fafc";
+
+      let modeBody = "";
+      if (state.mode === "learn") {
+        modeBody = `
+          <div class="visual-stage" style="background:${stageBg}">
+            <span class="scene-badge">🎨 Зураг ба Үг</span>
+            <div class="word-art">${w.emoji}</div>
+            <div class="word-en">${w.en}</div>
+            <div class="word-mn">${w.mn}</div>
+          </div>
+          <button class="btn btn-primary" onclick="playTapSound(); speakText('${w.en.replace(/'/g, "\\'")}')">🔊 Дуудлагыг сонсох</button>
+          <div class="row-actions">
+            <button class="btn btn-soft" style="flex:1" onclick="prevWord()">⬅️ Өмнөх</button>
+            <button class="btn btn-blue" style="flex:1" onclick="nextWord()">Дараагийн үг ➡️</button>
+          </div>
+        `;
+      } else if (state.mode === "spell") {
+        modeBody = `
+          <div class="visual-stage" style="background:${stageBg}">
+            <span class="scene-badge">🔤 Үсэг эвлүүлэх</span>
+            <div class="word-art">${w.emoji}</div>
+            <div class="word-mn">${w.mn}</div>
+            <div class="word-en" style="margin-top:8px;">${state.spelled.join("") || "_ _ _"}</div>
+          </div>
+          <div class="letters">
+            ${scrambled.map(ch => `<button class="letter-chip" onclick="pickLetter('${ch}')">${ch}</button>`).join("")}
+          </div>
+          <div class="feedback" id="spellFeedback"></div>
+          <div class="row-actions">
+            <button class="btn btn-soft" style="flex:1" onclick="resetSpelled()">Арилгах</button>
+            <button class="btn btn-blue" style="flex:1" onclick="nextWord()">Дараагийн үг ➡️</button>
+          </div>
+        `;
+      } else if (state.mode === "quiz") {
+        modeBody = `
+          <div class="visual-stage" style="background:${stageBg}">
+            <span class="scene-badge">❓ Таавар</span>
+            <div class="word-art">${w.emoji}</div>
+            <div class="word-mn">"${w.mn}" — Англиар юу вэ?</div>
+          </div>
+          <div class="quiz-options">
+            ${state.quizOptions.map(opt => `
+              <button class="quiz-opt" onclick="answerQuiz('${opt.id}')">
+                <span style="font-size:22px;">${opt.emoji}</span>
+                <span>${opt.en} (${opt.mn})</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback" id="quizFeedback"></div>
+          <div class="row-actions">
+            <button class="btn btn-blue" onclick="nextWord()">Дараагийн асуулт ➡️</button>
+          </div>
+        `;
+      } else {
+        // Rise and Shine Lesson 3 style: Which toys/things can you see in the story? Yes or No
+        modeBody = `
+          <div class="visual-stage" style="background:#fffbeb">
+            <span class="scene-badge">📖 Lesson 3 • Story Check (Towers)</span>
+            <div class="word-art">${w.emoji}</div>
+            <div class="word-en">${w.en}</div>
+            <div class="word-mn">Түүхэнд энэ зураг харагдах уу? (Yes / No)</div>
+          </div>
+          <div class="yesno-row">
+            <button class="btn btn-primary" onclick="answerStory(true)">👍 Yes (Тийм)</button>
+            <button class="btn btn-amber" onclick="answerStory(false)">👎 No (Үгүй)</button>
+          </div>
+          <div class="feedback" id="storyFeedback"></div>
+          <div class="row-actions">
+            <button class="btn btn-blue" onclick="nextWord()">Дараагийн зураг ➡️</button>
+          </div>
+        `;
+      }
+
+      main.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong>${cat ? cat.name : ""}</strong>
+            <span style="font-size:13px; color:#64748b; font-weight:700;">${state.wordIndex + 1} / ${list.length}</span>
+          </div>
+          <div class="modes">
+            <button class="mode-btn ${state.mode === "learn" ? "active" : ""}" onclick="setMode('learn')">📖 Сурах</button>
+            <button class="mode-btn ${state.mode === "spell" ? "active" : ""}" onclick="setMode('spell')">🔤 Эвлүүлэх</button>
+            <button class="mode-btn ${state.mode === "quiz" ? "active" : ""}" onclick="setMode('quiz')">❓ Таавар</button>
+            <button class="mode-btn ${state.mode === "story" ? "active" : ""}" onclick="setMode('story')">🎬 Yes/No</button>
+          </div>
+          ${modeBody}
+        </div>
+      `;
+    }
+
+    function openAdminModal() {
+      if (state.adminUnlocked) {
+        populateAdminSelects();
+        renderAdminWordList();
+        document.getElementById("adminModal").classList.add("open");
+      } else {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinFeedback").textContent = "";
+        document.getElementById("pinModal").classList.add("open");
+      }
+    }
+
+    function verifyPin() {
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === getAdminPin()) {
+        playWinSound();
+        state.adminUnlocked = true;
+        closeModal("pinModal");
+        populateAdminSelects();
+        renderAdminWordList();
+        document.getElementById("adminModal").classList.add("open");
+      } else {
+        playWrongSound();
+        document.getElementById("pinFeedback").textContent = "Нууц код буруу байна.";
+      }
+    }
+
+    function changeAdminCode() {
+      const nextCode = document.getElementById("newAdminCodeInput").value.trim();
+      if (!nextCode) {
+        document.getElementById("codeSaveMsg").textContent = "Шинэ код бичнэ үү.";
+        return;
+      }
+      playWinSound();
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, nextCode);
+      document.getElementById("newAdminCodeInput").value = "";
+      document.getElementById("codeSaveMsg").textContent = "✅ Удирдлагын шинэ код хадгалагдлаа!";
+    }
+
+    function saveAvatarImage() {
+      const file = document.getElementById("avatarFileInput").files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        playWinSound();
+        localStorage.setItem(STORAGE_KEYS.AVATAR, e.target.result);
+        renderTopbar();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAvatarImage() {
+      playTapSound();
+      localStorage.removeItem(STORAGE_KEYS.AVATAR);
+      renderTopbar();
+    }
+
+    function populateAdminSelects() {
+      const catSel = document.getElementById("wordCategorySelect");
+      const filterSel = document.getElementById("filterCategorySelect");
+      catSel.innerHTML = DEFAULT_CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+      filterSel.innerHTML = `<option value="ALL">Бүх сэдэв</option>` + DEFAULT_CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+    }
+
+    function saveWordForm() {
+      const id = document.getElementById("editingWordId").value;
+      const category = document.getElementById("wordCategorySelect").value;
+      const en = document.getElementById("wordEnInput").value.trim();
+      const mn = document.getElementById("wordMnInput").value.trim();
+      const emoji = document.getElementById("wordEmojiInput").value.trim() || "⭐";
+      const inStory = document.getElementById("wordInStorySelect").value === "true";
+      if (!en || !mn) return;
+
+      playWinSound();
+      if (id) {
+        state.words = state.words.map(w => w.id === id ? { ...w, category, en, mn, emoji, inStory } : w);
+      } else {
+        state.words.unshift({ id: "w_" + Date.now(), category, en, mn, emoji, inStory });
+      }
+      saveWords(state.words);
+      clearWordForm();
+      renderAdminWordList();
+      renderMain();
+    }
+
+    function startEditWord(id) {
+      playTapSound();
+      const w = state.words.find(x => x.id === id);
+      if (!w) return;
+      document.getElementById("editingWordId").value = w.id;
+      document.getElementById("wordCategorySelect").value = w.category;
+      document.getElementById("wordEnInput").value = w.en;
+      document.getElementById("wordMnInput").value = w.mn;
+      document.getElementById("wordEmojiInput").value = w.emoji;
+      document.getElementById("wordInStorySelect").value = w.inStory ? "true" : "false";
+      document.getElementById("wordFormHeading").textContent = "✏️ Үг засварлах";
+    }
+
+    function deleteWord(id) {
+      playTapSound();
+      state.words = state.words.filter(w => w.id !== id);
+      saveWords(state.words);
+      renderAdminWordList();
+      renderMain();
+    }
+
+    function clearWordForm() {
+      document.getElementById("editingWordId").value = "";
+      document.getElementById("wordEnInput").value = "";
+      document.getElementById("wordMnInput").value = "";
+      document.getElementById("wordEmojiInput").value = "";
+      document.getElementById("wordInStorySelect").value = "true";
+      document.getElementById("wordFormHeading").textContent = "➕ Шинэ үг нэмэх";
+    }
+
+    function renderAdminWordList() {
+      const filter = document.getElementById("filterCategorySelect").value;
+      const items = filter === "ALL" ? state.words : state.words.filter(w => w.category === filter);
+      const container = document.getElementById("adminWordList");
+      container.innerHTML = items.map(w => `
+        <div class="word-list-item">
+          <div><strong>${w.emoji} ${w.en}</strong> — ${w.mn} ${w.inStory ? "(Yes)" : "(No)"}</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="startEditWord('${w.id}')">Засах</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteWord('${w.id}')">Устгах</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderTopbar();
+    renderMain();
+  </script>
+</body>
+</html>
